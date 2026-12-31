@@ -1,0 +1,9 @@
+import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
+import type {Product} from '../data/products';
+import {trackEcommerce} from '../lib/tracking';
+type CartItem={product:Product;quantity:number};
+type CartApi={items:CartItem[];count:number;subtotal:number;add:(p:Product)=>void;remove:(id:string)=>void;setQty:(id:string,n:number)=>void;clear:()=>void};
+const C=createContext<CartApi|null>(null);const KEY='meat-store-cart-v1';
+export function CartProvider({children}:{children:React.ReactNode}){const [items,setItems]=useState<CartItem[]>(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}});useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(items))},[items]);
+ const api=useMemo<CartApi>(()=>({items,count:items.reduce((s,x)=>s+x.quantity,0),subtotal:items.reduce((s,x)=>s+x.product.price*x.quantity,0),add(p){setItems(old=>{const found=old.find(x=>x.product.id===p.id);const next=found?old.map(x=>x.product.id===p.id?{...x,quantity:x.quantity+1}:x):[...old,{product:p,quantity:1}];trackEcommerce('add_to_cart',[{item_id:p.id,item_name:p.name,price:p.price,quantity:1}]);return next})},remove(id){const x=items.find(i=>i.product.id===id);if(x)trackEcommerce('remove_from_cart',[{item_id:x.product.id,item_name:x.product.name,price:x.product.price,quantity:x.quantity}]);setItems(old=>old.filter(i=>i.product.id!==id))},setQty(id,n){if(n<=0){const x=items.find(i=>i.product.id===id);if(x)trackEcommerce('remove_from_cart',[{item_id:x.product.id,item_name:x.product.name,price:x.product.price,quantity:x.quantity}]);setItems(old=>old.filter(i=>i.product.id!==id));return}setItems(old=>old.map(i=>i.product.id===id?{...i,quantity:n}:i))},clear(){setItems([])}}),[items]);return <C.Provider value={api}>{children}</C.Provider>}
+export function useCart(){const v=useContext(C);if(!v)throw new Error('useCart debe usarse dentro de CartProvider');return v}

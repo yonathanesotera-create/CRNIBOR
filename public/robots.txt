@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://TBD.example.co/sitemap.xml

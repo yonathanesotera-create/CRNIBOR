@@ -1,0 +1,4 @@
+import {useEffect,useState} from 'react';
+import type {TrackingEvent} from '../lib/tracking';
+declare global {interface Window {__trackingLog?:TrackingEvent[]}}
+export function TrackingDebug(){const [events,setEvents]=useState<TrackingEvent[]>([]);useEffect(()=>{if(!import.meta.env.DEV||import.meta.env.VITE_ENABLE_TRACKING_DEBUG!=='true')return;const refresh=()=>setEvents([...(window.__trackingLog||[])]);window.addEventListener('tracking-debug',refresh);refresh();return()=>window.removeEventListener('tracking-debug',refresh)},[]);if(!import.meta.env.DEV||import.meta.env.VITE_ENABLE_TRACKING_DEBUG!=='true')return null;return <aside className="debug" aria-label="Panel de depuración de tracking"><strong>Tracking debug · {events.length}</strong><button className="icon-btn small" onClick={()=>setEvents([])} style={{float:'right'}}>Limpiar</button>{events.slice(-8).reverse().map((e,i)=><div key={i}>{e.event} · {e.timestamp}</div>)}</aside>}

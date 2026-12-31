@@ -1,0 +1,19 @@
+ :root {
+  /* Approved Brand Tokens */
+  --color-surface: #0d0900;
+  --color-secondary: #6d3b18;
+  --color-highlight: #c7c501;
+  --color-accent: #ffe002;
+  --color-primary: #f9ca00;
+  /* Audited Accessible Layer */
+  --color-secondary-border: #a6602c;
+  --color-text: #fdf6dc;
+  --color-on-primary: #0d0900;
+  --color-on-accent: #0d0900;
+  --color-on-secondary: #ffffff;
+  --radius: 10px;
+  --muted: #c9bfa5;
+  --panel: #1a1207;
+  --panel-2: #24170b;
+  --border: #a6602c;
+}

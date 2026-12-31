@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "Imágenes SVG de marcador creadas para el prototipo. Sustituir por fotografía de producto autorizada antes del lanzamiento.",
+  "products": [
+    {"id":"res-001","src":"/images/lomo-res.svg","alt":"Ilustración de un corte de lomo de res crudo sobre fondo oscuro.","aspectRatio":"4/3"},
+    {"id":"res-002","src":"/images/punta-anca.svg","alt":"Ilustración de un corte de punta de anca crudo sobre fondo oscuro.","aspectRatio":"4/3"},
+    {"id":"cerdo-001","src":"/images/costilla.svg","alt":"Ilustración de costillas de cerdo crudas sobre fondo oscuro.","aspectRatio":"4/3"},
+    {"id":"cerdo-002","src":"/images/bondiola.svg","alt":"Ilustración de un corte de bondiola de cerdo sobre fondo oscuro.","aspectRatio":"4/3"},
+    {"id":"mad-001","src":"/images/ribeye.svg","alt":"Ilustración de un corte ribeye de res con marmoleo sobre fondo oscuro.","aspectRatio":"4/3"},
+    {"id":"combo-001","src":"/images/combo.svg","alt":"Ilustración de una selección de cortes de carne para parrilla.","aspectRatio":"4/3"}
+  ]
+}

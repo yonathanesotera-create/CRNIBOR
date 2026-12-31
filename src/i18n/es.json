@@ -1,0 +1,7 @@
+{
+  "brand":"BRAND_NAME (TBD)", "nav.home":"Inicio", "nav.products":"Productos", "nav.cart":"Carrito", "nav.checkout":"Finalizar compra",
+  "actions.add":"Agregar al carrito", "actions.continue":"Seguir comprando", "actions.remove":"Eliminar", "actions.close":"Cerrar", "actions.save":"Guardar preferencias",
+  "cart.title":"Tu carrito", "cart.empty":"Tu carrito está vacío.", "cart.subtotal":"Subtotal", "cart.sample":"Precios de muestra (TBD)",
+  "home.eyebrow":"Carnes seleccionadas · Colombia", "home.title":"Buenos cortes. Buenos momentos.", "home.description":"Explora nuestro catálogo de carnes y cortes. La disponibilidad, los precios y las condiciones de entrega se confirmarán antes del lanzamiento.",
+  "catalog.title":"Nuestros productos", "checkout.title":"Finalizar compra", "legal.draft":"Borrador de plantilla — requiere revisión de asesoría jurídica colombiana antes de publicarse."
+}
